@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My Village</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="My Village">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,100,0;1,9..144,300..700,100,0&display=swap" rel="stylesheet">
+<style>
+/* Phone-first app: white page, brown ink, one soft serif. Three screens behind a bottom bar. */
+:root{
+  --bg:#FFFFFF; --ink:#4A2A20; --muted:#8A6E5E; --line:#EFE6DA; --soft:#F8F3EC;
+  --core:#7A3B2E; --kin:#C9965C; --village:#D6C5A0;
+  --font:"Fraunces",Georgia,"Times New Roman",serif;
+  --bar:64px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg)}
+body{color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.4;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;overscroll-behavior-y:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2{margin:0;font-weight:500}
+p{margin:0}
+:focus-visible{outline:2px solid var(--core);outline-offset:2px;border-radius:8px}
+
+#app{max-width:520px;margin:0 auto;min-height:100dvh;padding:calc(18px + env(safe-area-inset-top)) 20px calc(var(--bar) + 28px + env(safe-area-inset-bottom))}
+.small{font-size:15px;color:var(--muted)}
+.ital{font-style:italic}
+.name{font-size:40px;line-height:1.08;font-weight:400;color:var(--core);letter-spacing:-.01em;margin-top:4px;overflow-wrap:anywhere}
+.sub{font-size:19px;font-style:italic;color:var(--muted);margin-top:6px}
+
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{min-height:46px;padding:0 18px;border-radius:12px;border:1.5px solid var(--core);background:var(--bg);color:var(--core);font-weight:500;font-size:16px}
+.btn:active{background:var(--soft)}
+.btn-fill{background:var(--core);color:#fff}
+.btn-fill:active{background:var(--ink)}
+.btn-plain{border-color:transparent;color:var(--muted);padding:0 8px}
+.btn-wide{width:100%}
+.text-btn{background:none;border:0;padding:8px 0;color:var(--muted);font-size:15px;text-decoration:underline;text-underline-offset:4px}
+
+.grp{margin-top:28px}
+.grp-art{display:block;width:100%;height:150px;object-fit:contain;object-position:center bottom;mix-blend-mode:multiply}
+.grp-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;background:none;border:0;border-top:4px solid var(--gc);padding:12px 0 0;margin-top:8px;text-align:left}
+.grp-head h2{font-size:28px}
+.grp-core{--gc:var(--core)}.grp-kin{--gc:var(--kin)}.grp-village{--gc:var(--village)}
+.aim{display:flex;gap:12px;margin:10px 0 4px}
+.aim label{flex:1;display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}
+
+.rows{list-style:none;margin:6px 0 0;padding:0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 0;background:none;border:0;border-top:1px solid var(--line);text-align:left}
+.rows li:first-child .row{border-top:0}
+.row b{font-weight:500}
+.since{font-size:15px;color:var(--muted);white-space:nowrap}
+.since.due{color:var(--core);font-weight:600}
+.since.due::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--core);margin-right:7px}
+.tag{font-size:14px;color:var(--muted);margin-left:8px;font-weight:400}
+
+.facts{margin-top:22px}
+.fact{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid var(--line)}
+.fact:first-child{border-top:0}
+.fact span:first-child{color:var(--muted);font-size:15px}
+.fact span:last-child{text-align:right;overflow-wrap:anywhere}
+.sec{font-size:22px;margin-top:30px}
+.back{background:none;border:0;padding:8px 8px 8px 0;color:var(--muted);font-size:16px}
+.x{background:none;border:0;padding:10px 0 10px 14px;color:var(--muted);font-size:15px;text-decoration:underline;text-underline-offset:4px}
+
+.form{display:flex;flex-direction:column;gap:18px;margin-top:18px}
+.form label,.form fieldset{display:flex;flex-direction:column;gap:6px;font-size:15px;color:var(--muted);border:0;padding:0;margin:0;min-width:0}
+legend{padding:0;margin-bottom:6px}
+.field{width:100%;min-height:48px;padding:0 12px;border:1.5px solid var(--village);border-radius:12px;background:var(--bg);color:var(--ink);font-size:17px}
+.field:focus{border-color:var(--core);outline:none}
+.pair{display:grid;grid-template-columns:1.5fr 1fr;gap:10px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg label{flex-direction:row;justify-content:center;align-items:center;min-height:48px;border:1.5px solid var(--village);border-radius:12px;color:var(--ink);font-size:16px;cursor:pointer}
+.seg input{position:absolute;opacity:0;width:0}
+.seg label:has(input:checked){background:var(--core);border-color:var(--core);color:#fff}
+.seg label:has(input:focus-visible){outline:2px solid var(--core);outline-offset:2px}
+.check{flex-direction:row!important;align-items:center;gap:10px!important;color:var(--ink)!important;font-size:17px!important}
+.check input{width:22px;height:22px;accent-color:var(--core)}
+.err{color:#A32D2D;font-size:15px;min-height:1px}
+
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+.tabs-in{max-width:520px;margin:0 auto;height:var(--bar);display:grid;grid-template-columns:repeat(3,1fr)}
+.tab{background:none;border:0;color:var(--muted);font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.tab i{display:block;width:22px;height:3px;border-radius:2px;background:transparent}
+.tab[aria-current="page"]{color:var(--core);font-weight:600}
+.tab[aria-current="page"] i{background:var(--core)}
+
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--bar) + 14px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;border-radius:12px;padding:10px 8px 10px 16px;display:flex;align-items:center;gap:8px;font-size:15px;z-index:6;max-width:calc(100vw - 32px)}
+.toast button{background:none;border:0;color:#fff;text-decoration:underline;text-underline-offset:4px;padding:6px 8px;font-size:15px}
+.toast[hidden]{display:none}
+.banner{display:flex;justify-content:space-between;align-items:center;font-size:15px;color:var(--muted);margin-bottom:10px}
+.welcome-art{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:36px}
+.welcome-art img{width:100%;height:auto;mix-blend-mode:multiply}
+.empty{color:var(--muted);font-style:italic;padding:14px 0}
+@media (min-width:560px){.name{font-size:48px}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav class="tabs" aria-label="Sections"><div class="tabs-in">
+  <button class="tab" data-go="home"><i></i>Home</button>
+  <button class="tab" data-go="around"><i></i>Around</button>
+  <button class="tab" data-go="add"><i></i>Add</button>
+</div></nav>
+<div class="toast" id="toast" role="status" hidden><span id="toast-text"></span><button id="toast-undo">Undo</button></div>
+
+<script>
+"use strict";
+/* ---------- storage ---------- */
+const KEY = "my-village:v2";
+const TIERS = {core: "Core", kin: "Kin", village: "Village"};
+const AIM_DEFAULT = {core: {n: 5, cad: 14}, kin: {n: 15, cad: 30}, village: {n: 50, cad: 90}};
+const CAD = [[7, "Every week"], [14, "Every 2 weeks"], [30, "Every month"], [60, "Every 2 months"], [90, "Every 3 months"], [180, "Twice a year"], [365, "Once a year"]];
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+let D = {friends: [], logs: {}, settings: {city: "", aims: {}}};
+try { const raw = JSON.parse(localStorage.getItem(KEY) || "null"); if (raw && Array.isArray(raw.friends)) D = {...D, ...raw, settings: {...D.settings, ...(raw.settings || {})}}; } catch {}
+let saveFailed = false;
+function save() { try { localStorage.setItem(KEY, JSON.stringify(D)); saveFailed = false; } catch { saveFailed = true; } }
+
+/* ---------- helpers ---------- */
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const today = () => iso(new Date());
+const pd = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const daysBetween = (a, b) => Math.round((pd(b) - pd(a)) / 864e5);
+const addDays = (s, n) => { const d = pd(s); d.setDate(d.getDate() + n); return iso(d); };
+const shortDate = s => pd(s).toLocaleDateString(undefined, {month: "short", day: "numeric"});
+const first = f => f.name.trim().split(/\s+/)[0];
+function sinceWords(n) {
+  if (n <= 0) return "today"; if (n === 1) return "1 day";
+  if (n < 14) return n + " days"; if (n < 60) return Math.round(n / 7) + " weeks";
+  if (n < 365) return Math.round(n / 30) + " months";
+  return n < 730 ? "over a year" : Math.floor(n / 365) + " years";
+}
+const aims = () => Object.fromEntries(Object.keys(TIERS).map(k => [k, {...AIM_DEFAULT[k], ...((D.settings.aims || {})[k] || {})}]));
+const cadLabel = n => (CAD.find(c => c[0] === n) || [0, `Every ${n} days`])[1];
+const logsOf = f => (D.logs[f.id] || []).slice().sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
+function status(f) {
+  const last = logsOf(f)[0], t = today(), cad = aims()[f.tier].cad;
+  const days = last ? daysBetween(last.date, t) : null;
+  let due, ratio;
+  if (f.isNew) { due = f.followUp ? f.followUp <= t : !last || days >= 14; ratio = due ? 5 : 0; }
+  else if (!last) { due = true; ratio = 1; }
+  else { due = days >= cad; ratio = days / cad; }
+  return {last, days, due, ratio};
+}
+const byDue = (a, b) => status(b).ratio - status(a).ratio || a.name.localeCompare(b.name);
+function nextBirthday(f) {
+  if (!f.bday) return null;
+  const [m, d] = f.bday.split("-").map(Number), now = pd(today());
+  let date = new Date(now.getFullYear(), m - 1, d);
+  if (date < now) date = new Date(now.getFullYear() + 1, m - 1, d);
+  return {date: iso(date), days: Math.round((date - now) / 864e5)};
+}
+function pick() {
+  const t = today(), live = D.friends.filter(f => !(f.snoozeUntil && f.snoozeUntil > t));
+  const bd = live.find(f => { const b = nextBirthday(f); return b && b.days === 0; });
+  if (bd) return {f: bd, why: "bday"};
+  const due = live.filter(f => status(f).due).sort(byDue);
+  return due.length ? {f: due[0], why: due[0].isNew ? "new" : "due"} : null;
+}
+function lineFor(f, why) {
+  const s = status(f);
+  if (why === "bday") return "Birthday today";
+  if (f.isNew) return f.nextStep || "New friend";
+  if (!s.last) return "Nothing logged yet";
+  return s.days === 0 ? "In touch today" : `${sinceWords(s.days)[0].toUpperCase() + sinceWords(s.days).slice(1)} since ${s.last.kind === "person" ? "you met" : "you called or texted"}`;
+}
+
+/* ---------- screens ---------- */
+const app = document.getElementById("app");
+let route = {name: "home"}, openAim = null, armed = null;
+const artSrc = k => `${k}.jpg`;
+
+function row(f, withTier) {
+  const s = status(f);
+  return `<li><button class="row" data-act="open" data-id="${esc(f.id)}"><span><b>${esc(f.name)}</b>${withTier ? `<span class="tag">${TIERS[f.tier]}</span>` : f.isNew ? `<span class="tag">New</span>` : ""}</span>
+    <span class="since${s.due ? " due" : ""}">${s.last ? sinceWords(s.days) : f.isNew ? "new" : "not yet"}</span></button></li>`;
+}
+function logButtons(f) {
+  return `<div class="acts"><button class="btn btn-fill" data-act="log" data-kind="person" data-id="${esc(f.id)}">In person</button>
+    <button class="btn" data-act="log" data-kind="remote" data-id="${esc(f.id)}">Call or text</button>`;
+}
+function vHome() {
+  const dateLine = new Date().toLocaleDateString(undefined, {weekday: "long", month: "long", day: "numeric"});
+  if (!D.friends.length) return `<p class="small ital">${esc(dateLine)}</p><h1 class="name">My Village</h1>
+    <div class="acts"><button class="btn btn-fill" data-go="add">Add someone</button><button class="btn" data-act="examples">See an example</button></div>
+    <div class="welcome-art">${Object.keys(TIERS).map(k => `<img src="${artSrc(k)}" alt="" width="760" height="600">`).join("")}</div>`;
+  const p = pick(), A = aims();
+  const lead = p ? `<h1 class="name">${esc(p.f.name)}</h1><p class="sub">${esc(lineFor(p.f, p.why))}</p>
+      ${logButtons(p.f)}<button class="btn btn-plain" data-act="skip" data-id="${esc(p.f.id)}">Skip</button></div>`
+    : `<h1 class="name">Nobody today</h1>`;
+  const groups = Object.keys(TIERS).map(k => {
+    const mem = D.friends.filter(f => f.tier === k).sort(byDue), a = A[k];
+    return `<section class="grp grp-${k}"><img class="grp-art" src="${artSrc(k)}" alt="" width="760" height="600">
+      <button class="grp-head" data-act="aim" data-k="${k}" aria-expanded="${openAim === k}"><h2>${TIERS[k]}</h2><span class="small">${mem.length} / ${a.n} · ${esc(cadLabel(a.cad).toLowerCase())}</span></button>
+      ${openAim === k ? `<div class="aim"><label>People<input class="field" type="number" inputmode="numeric" min="1" max="500" id="aim-n" data-k="${k}" value="${a.n}"></label>
+        <label>Rhythm<select class="field" id="aim-cad" data-k="${k}">${CAD.map(([n, l]) => `<option value="${n}"${a.cad === n ? " selected" : ""}>${l}</option>`).join("")}</select></label></div>` : ""}
+      <ul class="rows">${mem.map(f => row(f)).join("")}</ul></section>`;
+  }).join("");
+  const ex = D.friends.some(f => f.example) ? `<div class="banner"><span>Example</span><button class="text-btn" data-act="clear-examples">${armed === "clear" ? "Clear, sure?" : "Clear"}</button></div>` : "";
+  return `${ex}<p class="small ital">${esc(dateLine)}</p>${lead}${groups}`;
+}
+function vPerson(id) {
+  const f = D.friends.find(x => x.id === id);
+  if (!f) { route = {name: "home"}; return vHome(); }
+  const b = nextBirthday(f), logs = logsOf(f);
+  return `<button class="back" data-act="back">&larr; Back</button>
+    <h1 class="name">${esc(f.name)}</h1><p class="sub">${esc(lineFor(f, b && b.days === 0 ? "bday" : ""))}</p>
+    ${logButtons(f)}</div>
+    <div class="facts">
+      <div class="fact"><span>Group</span><span>${TIERS[f.tier]}</span></div>
+      ${f.city ? `<div class="fact"><span>City</span><span>${esc(f.city)}</span></div>` : ""}
+      ${b ? `<div class="fact"><span>Birthday</span><span>${esc(pd(b.date).toLocaleDateString(undefined, {month: "long", day: "numeric"}))}${b.days === 0 ? ", today" : b.days <= 30 ? `, in ${b.days} day${b.days === 1 ? "" : "s"}` : ""}</span></div>` : ""}
+      ${f.isNew ? `<div class="fact"><span>New friend</span><span>${esc(f.nextStep || "Yes")}${f.followUp ? `<br><span class="small">Follow up ${esc(shortDate(f.followUp))}</span>` : ""}</span></div>` : ""}
+    </div>
+    <h2 class="sec">In touch</h2>
+    ${logs.length ? `<ul class="rows">${logs.map(l => `<li><div class="row"><span>${l.kind === "person" ? "In person" : "Call or text"}</span><span><span class="since">${esc(pd(l.date).toLocaleDateString(undefined, {month: "short", day: "numeric", year: "numeric"}))}</span><button class="x" data-act="unlog" data-id="${esc(f.id)}" data-log="${esc(l.id)}">Remove</button></span></div></li>`).join("")}</ul>` : `<p class="empty">Nothing yet</p>`}
+    <div class="acts" style="margin-top:28px"><button class="btn" data-act="edit" data-id="${esc(f.id)}">Edit</button>
+    <button class="btn btn-plain" data-act="delete" data-id="${esc(f.id)}">${armed === "delete" ? "Delete, sure?" : "Delete"}</button></div>`;
+}
+function vAround() {
+  const cities = [...new Set(D.friends.map(f => f.city).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+  const city = cities.includes(D.settings.city) ? D.settings.city : cities[0] || "";
+  const here = D.friends.filter(f => f.city && f.city === city).sort(byDue);
+  const bds = D.friends.map(f => ({f, b: nextBirthday(f)})).filter(x => x.b).sort((a, b) => a.b.days - b.b.days);
+  return `<p class="small ital">I am in</p>
+    ${cities.length ? `<select class="field" id="city" aria-label="City" style="margin-top:8px;font-size:22px;min-height:54px">${cities.map(c => `<option${c === city ? " selected" : ""}>${esc(c)}</option>`).join("")}</select>
+      <ul class="rows" style="margin-top:12px">${here.map(f => row(f, true)).join("")}</ul>` : `<p class="empty">Add a city to someone to see who is nearby</p>`}
+    <h2 class="sec">Birthdays</h2>
+    ${bds.length ? `<ul class="rows">${bds.map(({f, b}) => `<li><button class="row" data-act="open" data-id="${esc(f.id)}"><b>${esc(f.name)}</b><span class="since${b.days <= 7 ? " due" : ""}">${b.days === 0 ? "today" : esc(shortDate(b.date))}</span></button></li>`).join("")}</ul>` : `<p class="empty">No birthdays saved</p>`}`;
+}
+function vForm(id) {
+  const f = id ? D.friends.find(x => x.id === id) : null;
+  const v = f || {name: "", tier: "village", city: "", bday: "", isNew: false, nextStep: "", followUp: ""};
+  const [bm, bdd] = v.bday ? v.bday.split("-").map(Number) : [0, 0];
+  const cities = [...new Set(D.friends.map(x => x.city).filter(Boolean))];
+  return `${f ? `<button class="back" data-act="back">&larr; Back</button>` : ""}<h1 class="name" style="font-size:34px">${f ? "Edit" : "Add someone"}</h1>
+  <form class="form" id="form" data-id="${esc(id || "")}" novalidate>
+    <label>Name<input class="field" id="f-name" value="${esc(v.name)}" maxlength="60" autocomplete="off" autocapitalize="words" aria-describedby="f-err"></label>
+    <p class="err" id="f-err" aria-live="polite"></p>
+    <fieldset><legend>Group</legend><div class="seg">${Object.keys(TIERS).map(k => `<label><input type="radio" name="tier" value="${k}"${v.tier === k ? " checked" : ""}>${TIERS[k]}</label>`).join("")}</div></fieldset>
+    <label>City<input class="field" id="f-city" value="${esc(v.city)}" maxlength="40" list="cities" autocomplete="off" autocapitalize="words"><datalist id="cities">${cities.map(c => `<option value="${esc(c)}">`).join("")}</datalist></label>
+    <fieldset><legend>Birthday</legend><div class="pair">
+      <select class="field" id="f-bm" aria-label="Birthday month"><option value="0">Month</option>${MONTHS.map((m, i) => `<option value="${i + 1}"${bm === i + 1 ? " selected" : ""}>${m}</option>`).join("")}</select>
+      <select class="field" id="f-bd" aria-label="Birthday day"><option value="0">Day</option>${Array.from({length: 31}, (_, i) => `<option${bdd === i + 1 ? " selected" : ""}>${i + 1}</option>`).join("")}</select></div></fieldset>
+    <label class="check"><input type="checkbox" id="f-new"${v.isNew ? " checked" : ""}>New friend</label>
+    <div id="new-fields"${v.isNew ? "" : " hidden"} style="display:${v.isNew ? "flex" : "none"};flex-direction:column;gap:18px">
+      <label>Next step<input class="field" id="f-step" value="${esc(v.nextStep)}" maxlength="80"></label>
+      <label>Follow up on<input class="field" id="f-follow" type="date" value="${esc(v.followUp)}"></label></div>
+    <button class="btn btn-fill btn-wide" type="submit">Save</button>
+  </form>`;
+}
+
+function render() {
+  const r = route;
+  app.innerHTML = r.name === "person" ? vPerson(r.id) : r.name === "around" ? vAround() : r.name === "add" ? vForm() : r.name === "edit" ? vForm(r.id) : vHome();
+  const tab = r.name === "around" ? "around" : r.name === "add" ? "add" : "home";
+  document.querySelectorAll(".tab").forEach(t => t.dataset.go === tab ? t.setAttribute("aria-current", "page") : t.removeAttribute("aria-current"));
+  if (saveFailed) toast("Could not save on this device");
+}
+function go(name, id, keepScroll) {
+  route = {name, id}; armed = null; openAim = null;
+  const h = name === "person" ? "#p/" + id : name === "edit" ? "#edit/" + id : "#" + name;
+  if (location.hash !== h) history.pushState(null, "", h);
+  render(); if (!keepScroll) window.scrollTo(0, 0);
+}
+function fromHash() {
+  const h = location.hash.slice(1), [a, b] = h.split("/");
+  route = a === "p" && b ? {name: "person", id: b} : a === "edit" && b ? {name: "edit", id: b} : ["around", "add"].includes(a) ? {name: a} : {name: "home"};
+  armed = null; render();
+}
+window.addEventListener("popstate", fromHash);
+
+/* ---------- toast with undo ---------- */
+const toastEl = document.getElementById("toast"), toastText = document.getElementById("toast-text"), toastUndo = document.getElementById("toast-undo");
+let undoFn = null, toastTimer = 0;
+function toast(text, undo) {
+  toastText.textContent = text; undoFn = undo || null; toastUndo.hidden = !undo; toastEl.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { toastEl.hidden = true; undoFn = null; }, 5000);
+}
+toastUndo.addEventListener("click", () => { if (undoFn) undoFn(); undoFn = null; toastEl.hidden = true; save(); render(); });
+
+/* ---------- actions ---------- */
+function arm(what) { if (armed === what) { armed = null; return true; } armed = what; render(); setTimeout(() => { if (armed === what) { armed = null; render(); } }, 4000); return false; }
+const ACT = {
+  open: el => go("person", el.dataset.id),
+  back: () => history.length > 1 ? history.back() : go("home"),
+  edit: el => go("edit", el.dataset.id),
+  log: el => {
+    const f = D.friends.find(x => x.id === el.dataset.id); if (!f) return;
+    const entry = {id: uid(), kind: el.dataset.kind, date: today()}, prev = {snoozeUntil: f.snoozeUntil, followUp: f.followUp};
+    (D.logs[f.id] = D.logs[f.id] || []).push(entry); f.snoozeUntil = "";
+    if (f.isNew && f.followUp && f.followUp <= today()) f.followUp = addDays(today(), 14);
+    save(); render();
+    toast(`${first(f)}: ${entry.kind === "person" ? "in person" : "call or text"}`, () => { D.logs[f.id] = (D.logs[f.id] || []).filter(l => l.id !== entry.id); Object.assign(f, prev); });
+  },
+  unlog: el => { const id = el.dataset.id, removed = (D.logs[id] || []).find(l => l.id === el.dataset.log); if (!removed) return;
+    D.logs[id] = D.logs[id].filter(l => l !== removed); save(); render(); toast("Removed", () => { D.logs[id].push(removed); }); },
+  skip: el => { const f = D.friends.find(x => x.id === el.dataset.id); if (!f) return; const prev = f.snoozeUntil; f.snoozeUntil = addDays(today(), 1); save(); render();
+    toast(`Skipped ${first(f)} for today`, () => { f.snoozeUntil = prev; }); },
+  aim: el => { openAim = openAim === el.dataset.k ? null : el.dataset.k; render(); },
+  delete: el => { if (!arm("delete")) return; const id = el.dataset.id; D.friends = D.friends.filter(f => f.id !== id); delete D.logs[id]; save(); go("home"); },
+  examples: () => { loadExamples(); save(); render(); },
+  "clear-examples": () => { if (!arm("clear")) return; const ids = D.friends.filter(f => f.example).map(f => f.id); D.friends = D.friends.filter(f => !f.example); ids.forEach(i => delete D.logs[i]); save(); render(); }
+};
+document.addEventListener("click", e => {
+  const g = e.target.closest("[data-go]"); if (g) { go(g.dataset.go); return; }
+  const a = e.target.closest("[data-act]"); if (a && ACT[a.dataset.act]) ACT[a.dataset.act](a);
+});
+document.addEventListener("change", e => {
+  const t = e.target;
+  if (t.id === "city") { D.settings.city = t.value; save(); render(); }
+  else if (t.id === "aim-n" || t.id === "aim-cad") {
+    const A = aims(), k = t.dataset.k;
+    if (t.id === "aim-n") A[k].n = Math.min(500, Math.max(1, parseInt(t.value, 10) || AIM_DEFAULT[k].n)); else A[k].cad = +t.value;
+    D.settings.aims = A; save(); render();
+  } else if (t.id === "f-new") { const box = document.getElementById("new-fields"); box.hidden = !t.checked; box.style.display = t.checked ? "flex" : "none"; }
+});
+document.addEventListener("input", e => { if (e.target.id === "f-name") document.getElementById("f-err").textContent = ""; });
+document.addEventListener("submit", e => {
+  if (e.target.id !== "form") return; e.preventDefault();
+  const $ = id => document.getElementById(id), name = $("f-name").value.trim();
+  if (!name) { $("f-err").textContent = "Add a name first"; $("f-name").focus(); return; }
+  const bm = +$("f-bm").value, bd = +$("f-bd").value, isNew = $("f-new").checked, id = e.target.dataset.id;
+  const vals = {name, tier: e.target.elements.tier.value || "village", city: $("f-city").value.trim(),
+    bday: bm && bd ? `${String(bm).padStart(2, "0")}-${String(bd).padStart(2, "0")}` : "", isNew, nextStep: isNew ? $("f-step").value.trim() : "", followUp: isNew ? $("f-follow").value : ""};
+  let f = id && D.friends.find(x => x.id === id);
+  if (f) Object.assign(f, vals); else { f = {id: uid(), createdAt: today(), snoozeUntil: "", ...vals}; D.friends.push(f); }
+  save(); history.replaceState(null, "", "#p/" + f.id); route = {name: "person", id: f.id}; render(); window.scrollTo(0, 0);
+  toast("Saved");
+});
+
+/* ---------- example people (fictional) ---------- */
+function loadExamples() {
+  const t = today(), ago = n => addDays(t, -n), bdayIn = n => addDays(t, n).slice(5);
+  const E = [
+    ["Priya Raman", "core", "London", bdayIn(19), [["remote", 52], ["remote", 70], ["person", 120]]],
+    ["Maya Okafor", "core", "Lisbon", bdayIn(5), [["person", 21], ["remote", 40]]],
+    ["Sofia Marchetti", "core", "New York", bdayIn(140), [["remote", 2], ["person", 60]]],
+    ["Ben Hartley", "kin", "London", bdayIn(27), [["person", 210]]],
+    ["Leila Haddad", "kin", "Lisbon", bdayIn(70), [["person", 28]]],
+    ["Tomás Ferreira", "kin", "Lisbon", bdayIn(200), [["person", 9]]],
+    ["Inês Duarte", "kin", "Lisbon", "", [["remote", 6]]],
+    ["Jonas Lindqvist", "village", "Berlin", bdayIn(250), [["remote", 125]]],
+    ["Daniel Abara", "village", "Lisbon", "", [["person", 2]]],
+    ["Aiko Tanaka", "village", "Lisbon", "", [["person", 12]], "Invite her to the Saturday ceramics class", ago(1)]
+  ];
+  for (const [name, tier, city, bday, logs, nextStep, followUp] of E) {
+    const id = uid();
+    D.friends.push({id, createdAt: t, name, tier, city, bday, isNew: !!nextStep, nextStep: nextStep || "", followUp: followUp || "", snoozeUntil: "", example: true});
+    D.logs[id] = logs.map(([kind, n]) => ({id: uid(), kind, date: ago(n)}));
+  }
+  if (!D.settings.city) D.settings.city = "Lisbon";
+}
+
+fromHash();
+if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
